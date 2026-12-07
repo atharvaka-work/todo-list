@@ -33,9 +33,9 @@ app.get('/grep', (req, res) => {
 });
 
 // [S04] SQL injection (string concatenation)
-app.get('/user', (req, res) => {
-  db.query("SELECT * FROM users WHERE id = '" + req.query.id + "'", (e, rows) => res.json(rows));
-});
+// app.get('/user', (req, res) => {
+//   db.query("SELECT * FROM users WHERE id = '" + req.query.id + "'", (e, rows) => res.json(rows));
+// });
 
 // [S05] SQL injection (template literal)
 app.get('/search', (req, res) => {
