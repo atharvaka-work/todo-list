@@ -11,6 +11,7 @@ permissions:
 jobs:
   socket:
     runs-on: ubuntu-latest
+    environment: Socket dev
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
