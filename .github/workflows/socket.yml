@@ -18,19 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # On main: record the baseline scan that later PRs compare against.
-      - name: Socket baseline scan (main)
-        if: github.event_name == 'push'
-        run: >
-          npx -y @socketsecurity/cli scan create
-          --repo todo-list --branch main --default-branch
-          --commit-hash ${{ github.sha }} --report .
-        env:
-          SOCKET_SECURITY_API_KEY: ${{ secrets.SOCKET_SECURITY_API_KEY }}
-
-      # On PRs: compare with the base commit's scan and fail if policy blocks.
-      - name: Socket PR check
-        if: github.event_name == 'pull_request'
-        run: npx -y @socketsecurity/cli ci
+      - name: Socket scan
+        run: npx -y @socketsecurity/cli scan create --repo todo-list --branch ${{ github.head_ref || github.ref_name }} --report .
         env:
           SOCKET_SECURITY_API_KEY: ${{ secrets.SOCKET_SECURITY_API_KEY }}
