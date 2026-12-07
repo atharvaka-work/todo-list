@@ -19,6 +19,8 @@ jobs:
         with:
           node-version: 22
       - name: Socket scan
-        run: npx -y @socketsecurity/cli scan create --repo todo-list --branch ${{ github.head_ref || github.ref_name }} --report .
+        run: npx -y @socketsecurity/cli scan create --repo todo-list --branch "$BRANCH" --report .
         env:
           SOCKET_SECURITY_API_KEY: ${{ secrets.SOCKET_SECURITY_API_KEY }}
+          # Branch names are user-controlled; pass via env, never ${{ }} inside run:.
+          BRANCH: ${{ github.head_ref || github.ref_name }}
